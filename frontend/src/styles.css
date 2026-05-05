@@ -1,0 +1,42 @@
+:root {
+  font-family: "Segoe UI", "Inter", sans-serif;
+  color: #e6edf6;
+  background: radial-gradient(circle at 10% 10%, #17304f 0%, #0d1726 52%, #0a0f18 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.hero {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  color: #6ee7ff;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  color: #c1cedd;
+}
+
+.panel {
+  border: 1px solid rgba(110, 231, 255, 0.3);
+  background: rgba(12, 20, 36, 0.72);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
