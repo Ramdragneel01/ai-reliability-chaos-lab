@@ -44,7 +44,7 @@ def run(request: RunScenarioRequest) -> ScenarioRunResponse:
         raise HTTPException(status_code=404, detail=f"Unknown scenario_id: {request.scenario_id}")
     if request.policy_mode not in POLICY_EFFECTS:
         raise HTTPException(status_code=400, detail=f"Unknown policy_mode: {request.policy_mode}")
-    return run_scenario(request.scenario_id, request.policy_mode)
+    return run_scenario(request.scenario_id, request.policy_mode, seed=request.seed)
 
 
 @app.get("/scorecard", response_model=ScorecardResponse)

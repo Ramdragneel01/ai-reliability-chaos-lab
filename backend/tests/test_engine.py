@@ -16,3 +16,19 @@ def test_run_scenario_keeps_metrics_bounded() -> None:
         assert 0.0 <= result.after.faithfulness <= 1.0
         assert 0.0 <= result.before.failure_rate <= 1.0
         assert 0.0 <= result.after.failure_rate <= 1.0
+
+
+def test_run_scenario_is_reproducible_for_same_seed() -> None:
+    first = run_scenario("tool-timeout", "balanced", seed=101)
+    second = run_scenario("tool-timeout", "balanced", seed=101)
+
+    assert first.before == second.before
+    assert first.after == second.after
+    assert first.reliability_delta == second.reliability_delta
+
+
+def test_run_scenario_changes_with_different_seed() -> None:
+    first = run_scenario("tool-timeout", "balanced", seed=101)
+    second = run_scenario("tool-timeout", "balanced", seed=202)
+
+    assert first.before != second.before

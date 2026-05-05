@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import random
 from uuid import uuid4
 
 from backend.app.models import ReliabilityMetrics, ScenarioRunResponse, TimelineEvent
@@ -45,15 +46,25 @@ def _clamp(value: float, min_value: float, max_value: float) -> float:
     return max(min_value, min(max_value, round(value, 4)))
 
 
-def run_scenario(scenario_id: str, policy_mode: str) -> ScenarioRunResponse:
+def _seeded_offset(seed: int, scenario_id: str, policy_mode: str, key: str, min_value: float, max_value: float) -> float:
+    generator = random.Random(f"{seed}:{scenario_id}:{policy_mode}:{key}")
+    return generator.uniform(min_value, max_value)
+
+
+def run_scenario(scenario_id: str, policy_mode: str, seed: int = 42) -> ScenarioRunResponse:
     profile = SCENARIO_PROFILES[scenario_id]
     policy = POLICY_EFFECTS[policy_mode]
 
+    faithfulness_offset = _seeded_offset(seed, scenario_id, policy_mode, "faithfulness", -0.015, 0.015)
+    latency_offset = _seeded_offset(seed, scenario_id, policy_mode, "latency", -30.0, 30.0)
+    failure_offset = _seeded_offset(seed, scenario_id, policy_mode, "failure", -0.012, 0.012)
+    cost_offset = _seeded_offset(seed, scenario_id, policy_mode, "cost", -0.0012, 0.0012)
+
     before = ReliabilityMetrics(
-        faithfulness=_clamp(BASELINE.faithfulness - profile.faithfulness_penalty, 0.0, 1.0),
-        latency_p95_ms=_clamp(BASELINE.latency_p95_ms + profile.latency_increase_ms, 1.0, 10000.0),
-        failure_rate=_clamp(BASELINE.failure_rate + profile.failure_rate_increase, 0.0, 1.0),
-        estimated_cost_usd=_clamp(BASELINE.estimated_cost_usd + profile.cost_increase_usd, 0.0, 999.0),
+        faithfulness=_clamp(BASELINE.faithfulness - profile.faithfulness_penalty + faithfulness_offset, 0.0, 1.0),
+        latency_p95_ms=_clamp(BASELINE.latency_p95_ms + profile.latency_increase_ms + latency_offset, 1.0, 10000.0),
+        failure_rate=_clamp(BASELINE.failure_rate + profile.failure_rate_increase + failure_offset, 0.0, 1.0),
+        estimated_cost_usd=_clamp(BASELINE.estimated_cost_usd + profile.cost_increase_usd + cost_offset, 0.0, 999.0),
     )
 
     after = ReliabilityMetrics(
@@ -69,7 +80,7 @@ def run_scenario(scenario_id: str, policy_mode: str) -> ScenarioRunResponse:
         TimelineEvent(step=1, phase="inject", message=f"Injected scenario {scenario_id}."),
         TimelineEvent(step=2, phase="observe", message="Collected degraded runtime metrics under chaos load."),
         TimelineEvent(step=3, phase="mitigate", message=f"Applied policy mode: {policy_mode}."),
-        TimelineEvent(step=4, phase="verify", message="Verified post-mitigation reliability and stability changes."),
+        TimelineEvent(step=4, phase="verify", message=f"Verified post-mitigation reliability and stability changes (seed={seed})."),
     ]
 
     return ScenarioRunResponse(
