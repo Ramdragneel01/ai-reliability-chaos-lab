@@ -1,6 +1,9 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
+from backend.app.config import get_settings
 from backend.app.engine import POLICY_EFFECTS, SCENARIO_PROFILES, run_scenario
+from backend.app.middleware import SecurityMiddleware
 from backend.app.models import HealthResponse, PolicyListResponse, ScenarioListResponse
 from backend.app.models import RunScenarioRequest, ScenarioRunResponse, ScorecardResponse
 from backend.app.policies import POLICY_CATALOG
@@ -9,6 +12,15 @@ from backend.app.scorecard import build_scorecard
 
 
 app = FastAPI(title="AI Reliability Chaos Lab API", version="0.1.0")
+settings = get_settings()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[origin.strip() for origin in settings.cors_origins.split(",") if origin.strip()],
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
+app.add_middleware(SecurityMiddleware, settings=settings)
 
 
 @app.get("/health", response_model=HealthResponse)
