@@ -43,3 +43,17 @@ def test_scorecard_endpoint_returns_entries() -> None:
     payload = response.json()
     assert payload["policy_mode"] == "strict"
     assert len(payload["scenarios"]) >= 4
+
+
+def test_invalid_content_length_header_returns_400() -> None:
+    response = client.get("/health", headers={"content-length": "invalid"})
+    assert response.status_code == 400
+    assert response.json()["detail"] == "Invalid content-length header"
+
+
+def test_health_response_includes_security_headers() -> None:
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert response.headers["x-frame-options"] == "DENY"
+    assert response.headers["referrer-policy"] == "no-referrer"

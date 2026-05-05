@@ -1,5 +1,5 @@
 from collections import defaultdict
-from datetime import datetime
+from datetime import UTC, datetime
 
 from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -26,10 +26,16 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             return JSONResponse(status_code=400, content={"detail": f"Host not allowed: {host}"})
 
         content_length = request.headers.get("content-length")
-        if content_length and int(content_length) > self.settings.max_request_bytes:
-            return JSONResponse(status_code=413, content={"detail": "Request too large"})
+        if content_length:
+            try:
+                parsed_length = int(content_length)
+            except ValueError:
+                return JSONResponse(status_code=400, content={"detail": "Invalid content-length header"})
 
-        minute_bucket = datetime.utcnow().strftime("%Y%m%d%H%M")
+            if parsed_length > self.settings.max_request_bytes:
+                return JSONResponse(status_code=413, content={"detail": "Request too large"})
+
+        minute_bucket = datetime.now(UTC).strftime("%Y%m%d%H%M")
         client = request.client.host if request.client else "unknown"
         key = (client, minute_bucket)
         self.request_counters[key] += 1
