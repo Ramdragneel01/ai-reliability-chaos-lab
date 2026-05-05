@@ -1,6 +1,6 @@
 import type { PolicyMode, ScenarioDefinition, ScenarioRunResponse, ScorecardResponse } from "./types";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api";
 
 export function getApiBase(): string {
   return API_BASE;
