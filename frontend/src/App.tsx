@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { fetchScenarios, fetchScorecard, runScenario } from "./api";
+import { formatDelta, highestFailureReduction } from "./scorecard";
 import type { PolicyMode, ScenarioDefinition, ScenarioRunResponse, ScorecardResponse } from "./types";
 
 const policyModes: PolicyMode[] = ["strict", "balanced", "latency-first"];
@@ -46,6 +47,10 @@ export function App() {
   const selectedScenarioLabel = useMemo(() => {
     return scenarios.find((scenario) => scenario.scenario_id === selectedScenario)?.name ?? "-";
   }, [scenarios, selectedScenario]);
+
+  const bestMitigationScenario = useMemo(() => {
+    return highestFailureReduction(scorecard?.scenarios ?? []);
+  }, [scorecard]);
 
   async function handleRun() {
     if (!selectedScenario) {
@@ -111,14 +116,15 @@ export function App() {
         <div>
           <h2>Scorecard</h2>
           <p>Policy: {scorecard?.policy_mode ?? policyMode}</p>
-          <p>Average reliability delta: {scorecard?.average_reliability_delta ?? "-"}</p>
+          <p>Average reliability delta: {scorecard ? formatDelta(scorecard.average_reliability_delta) : "-"}</p>
           <p>Highest risk scenario: {scorecard?.highest_risk_scenario ?? "-"}</p>
+          <p>Best mitigation scenario: {bestMitigationScenario?.scenario_id ?? "-"}</p>
         </div>
         <div>
           <h2>Last Run</h2>
           <p>Scenario: {selectedScenarioLabel}</p>
           <p>Run ID: {runResult?.run_id ?? "-"}</p>
-          <p>Delta: {runResult?.reliability_delta ?? "-"}</p>
+          <p>Delta: {runResult ? formatDelta(runResult.reliability_delta) : "-"}</p>
         </div>
       </section>
 

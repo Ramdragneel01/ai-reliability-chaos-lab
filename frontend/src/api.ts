@@ -2,6 +2,10 @@ import type { PolicyMode, ScenarioDefinition, ScenarioRunResponse, ScorecardResp
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 
+export function getApiBase(): string {
+  return API_BASE;
+}
+
 async function http<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     headers: {
