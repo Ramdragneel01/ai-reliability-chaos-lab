@@ -1,100 +1,100 @@
 :root {
-  font-family: "Segoe UI", "Inter", sans-serif;
-  color: #e6edf6;
-  background: radial-gradient(circle at 10% 10%, #17304f 0%, #0d1726 52%, #0a0f18 100%);
+    font-family: "Segoe UI", "Inter", sans-serif;
+    color: #e6edf6;
+    background: radial-gradient(circle at 10% 10%, #17304f 0%, #0d1726 52%, #0a0f18 100%);
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
+    margin: 0;
+    min-height: 100vh;
 }
 
 .app-shell {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 2rem;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2rem;
 }
 
 .hero {
-  margin-bottom: 2rem;
+    margin-bottom: 2rem;
 }
 
 .eyebrow {
-  color: #6ee7ff;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+    color: #6ee7ff;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .subtitle {
-  color: #c1cedd;
+    color: #c1cedd;
 }
 
 .panel {
-  border: 1px solid rgba(110, 231, 255, 0.3);
-  background: rgba(12, 20, 36, 0.72);
-  border-radius: 14px;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1rem;
+    border: 1px solid rgba(110, 231, 255, 0.3);
+    background: rgba(12, 20, 36, 0.72);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
 }
 
 .control-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1rem;
 }
 
 label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.95rem;
 }
 
 select {
-  background: #0f2036;
-  color: #e6edf6;
-  border: 1px solid rgba(140, 188, 255, 0.4);
-  border-radius: 10px;
-  padding: 0.55rem;
+    background: #0f2036;
+    color: #e6edf6;
+    border: 1px solid rgba(140, 188, 255, 0.4);
+    border-radius: 10px;
+    padding: 0.55rem;
 }
 
 .run-button {
-  border: 0;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #2ed3ff, #4a8bff);
-  color: #06121f;
-  font-weight: 700;
-  padding: 0.6rem 1rem;
-  cursor: pointer;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #2ed3ff, #4a8bff);
+    color: #06121f;
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
 }
 
 .run-button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+    opacity: 0.7;
+    cursor: not-allowed;
 }
 
 .two-column {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
 }
 
 .timeline {
-  margin: 0;
-  padding-left: 1.2rem;
+    margin: 0;
+    padding-left: 1.2rem;
 }
 
 .timeline p {
-  margin: 0.25rem 0 0.75rem;
-  color: #c1cedd;
+    margin: 0.25rem 0 0.75rem;
+    color: #c1cedd;
 }
 
 .error {
-  color: #ff8b9e;
+    color: #ff8b9e;
 }

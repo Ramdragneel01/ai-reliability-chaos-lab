@@ -43,7 +43,9 @@ jobs:
         working-directory: frontend
 
       - name: Build backend image
-        run: docker build -f backend/Dockerfile -t ai-reliability-chaos-lab-backend:${{ github.ref_name }} .
+        run: docker build -f backend/Dockerfile -t ai-reliability-chaos-lab-backend:${{
+          github.ref_name }} .
 
       - name: Build frontend image
-        run: docker build -f frontend/Dockerfile -t ai-reliability-chaos-lab-frontend:${{ github.ref_name }} .
+        run: docker build -f frontend/Dockerfile -t
+          ai-reliability-chaos-lab-frontend:${{ github.ref_name }} .
