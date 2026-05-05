@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install frontend dependencies
+        run: npm install
+        working-directory: frontend
+
+      - name: Validate backend
+        run: |
+          ruff check backend/app backend/tests
+          pytest -q backend/tests
+
+      - name: Validate frontend
+        run: |
+          npm run test
+          npm run build
+        working-directory: frontend
+
+      - name: Build backend image
+        run: docker build -f backend/Dockerfile -t ai-reliability-chaos-lab-backend:${{ github.ref_name }} .
+
+      - name: Build frontend image
+        run: docker build -f frontend/Dockerfile -t ai-reliability-chaos-lab-frontend:${{ github.ref_name }} .
