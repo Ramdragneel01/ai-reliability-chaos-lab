@@ -21,3 +21,34 @@ class ScenarioDefinition(BaseModel):
 class ScenarioListResponse(BaseModel):
     count: int
     scenarios: list[ScenarioDefinition]
+
+
+class RunScenarioRequest(BaseModel):
+    scenario_id: str
+    policy_mode: Literal["strict", "balanced", "latency-first"] = "balanced"
+    seed: int = 42
+
+
+class ReliabilityMetrics(BaseModel):
+    faithfulness: float
+    latency_p95_ms: float
+    failure_rate: float
+    estimated_cost_usd: float
+
+
+class TimelineEvent(BaseModel):
+    step: int
+    phase: str
+    message: str
+
+
+class ScenarioRunResponse(BaseModel):
+    run_id: str
+    scenario_id: str
+    policy_mode: str
+    severity: str
+    before: ReliabilityMetrics
+    after: ReliabilityMetrics
+    reliability_delta: float
+    events: list[TimelineEvent]
+    timestamp: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
