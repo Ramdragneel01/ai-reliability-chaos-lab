@@ -52,3 +52,28 @@ class ScenarioRunResponse(BaseModel):
     reliability_delta: float
     events: list[TimelineEvent]
     timestamp: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+
+class PolicyDefinition(BaseModel):
+    mode: Literal["strict", "balanced", "latency-first"]
+    goal: str
+    tradeoffs: str
+
+
+class PolicyListResponse(BaseModel):
+    count: int
+    policies: list[PolicyDefinition]
+
+
+class ScorecardScenarioEntry(BaseModel):
+    scenario_id: str
+    reliability_delta: float
+    before_failure_rate: float
+    after_failure_rate: float
+
+
+class ScorecardResponse(BaseModel):
+    policy_mode: str
+    average_reliability_delta: float
+    highest_risk_scenario: str
+    scenarios: list[ScorecardScenarioEntry]
