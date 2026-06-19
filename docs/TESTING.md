@@ -12,6 +12,8 @@ Coverage includes:
 2. Run endpoint success and error paths.
 3. Scorecard endpoint behavior.
 4. Deterministic metric bound checks.
+5. Catalog/engine consistency guards (scenario IDs, severities, policy modes).
+6. Engine mitigation invariants across every scenario x policy combination.
 
 ## Frontend Tests
 
